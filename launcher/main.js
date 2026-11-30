@@ -43,6 +43,7 @@ const mirror = (relative) => {
 const minecraftMirror = (relative) => mirror(`minecraft/${relative}`);
 const LAUNCHER_MANIFEST_URL = mirror('manifest.json');
 const LAUNCHER_UPDATE_FILE = 'launcher/HBZ_Launcher.exe';
+const LAUNCHER_UPDATE_ASAR = 'launcher/app.asar';
 
 const HOTBLOX_CLIENT_ONLY_MODS = [
   /xaero/i, /oculus/i, /embeddium/i, /appleskin/i, /camer[aA]overhaul/i,
@@ -637,6 +638,8 @@ async function applyLauncherUpdate(manifest) {
   const relative = LAUNCHER_UPDATE_FILE;
   const entry = manifest.files[relative];
   if (!entry || !entry.sha256) throw new Error(`в манифесте нет файла ${relative}`);
+  const asarEntry = manifest.files[LAUNCHER_UPDATE_ASAR];
+  if (!asarEntry || !asarEntry.sha256) throw new Error(`в манифесте нет файла ${LAUNCHER_UPDATE_ASAR}`);
   if (busy || anyBuildRunning()) {
     setUpdateState({ available: true, version, message: `Обновление ${version} готово — останови игру и сервер, затем нажми «Скачать и установить»` });
     return launcherUpdate;
@@ -645,30 +648,46 @@ async function applyLauncherUpdate(manifest) {
   const updateDir = path.join(CACHE_DIR, 'updates');
   fs.mkdirSync(updateDir, { recursive: true });
   const downloaded = path.join(updateDir, path.basename(relative));
+  const downloadedAsar = path.join(updateDir, path.basename(LAUNCHER_UPDATE_ASAR));
   await downloadFile(mirror(relative), downloaded, {
     label: `Обновление лаунчера ${version}`,
     sha256: entry.sha256,
     expectedSize: entry.size || 0
   });
+  // The application code lives in app.asar, not in the EXE. Updating only the
+  // executable would leave the user on the old JS code with a version marker
+  // from the new release, so both files must be replaced together.
+  await downloadFile(mirror(LAUNCHER_UPDATE_ASAR), downloadedAsar, {
+    label: `Код лаунчера ${version}`,
+    sha256: asarEntry.sha256,
+    expectedSize: asarEntry.size || 0
+  });
   const helperPath = path.join(updateDir, `hbz-update-${version}.ps1`);
   const target = process.env.PORTABLE_EXECUTABLE_FILE || process.execPath;
   const backup = `${target}.bak`;
+  const asarTarget = path.join(path.dirname(target), 'resources', 'app.asar');
+  const asarBackup = `${asarTarget}.bak`;
   const pid = process.pid;
   writeUpdateScript(helperPath, [
     '$ErrorActionPreference = "SilentlyContinue"',
     `while (Get-Process -Id ${pid}) { Start-Sleep -Milliseconds 250 }`,
     `New-Item -ItemType Directory -Force -Path (Split-Path -LiteralPath ${psString(UPDATE_MARKER_FILE)}) | Out-Null`,
     `Copy-Item -LiteralPath ${psString(target)} -Destination ${psString(backup)} -Force`,
+    `if (Test-Path -LiteralPath ${psString(asarTarget)}) { Copy-Item -LiteralPath ${psString(asarTarget)} -Destination ${psString(asarBackup)} -Force }`,
     'try {',
     `  Copy-Item -LiteralPath ${psString(downloaded)} -Destination ${psString(target)} -Force`,
+    `  Copy-Item -LiteralPath ${psString(downloadedAsar)} -Destination ${psString(asarTarget)} -Force`,
     `  [System.IO.File]::WriteAllText(${psString(UPDATE_MARKER_FILE)}, ${psString(version)})`,
     `  Start-Process -FilePath ${psString(target)}`,
     '} catch {',
     `  if (Test-Path -LiteralPath ${psString(backup)}) { Copy-Item -LiteralPath ${psString(backup)} -Destination ${psString(target)} -Force }`,
+    `  if (Test-Path -LiteralPath ${psString(asarBackup)}) { Copy-Item -LiteralPath ${psString(asarBackup)} -Destination ${psString(asarTarget)} -Force }`,
     `  Start-Process -FilePath ${psString(target)}`,
     '}',
     `Remove-Item -LiteralPath ${psString(backup)} -Force`,
+    `Remove-Item -LiteralPath ${psString(asarBackup)} -Force`,
     `Remove-Item -LiteralPath ${psString(downloaded)} -Force`,
+    `Remove-Item -LiteralPath ${psString(downloadedAsar)} -Force`,
     `Remove-Item -LiteralPath ${psString(helperPath)} -Force`
   ]);
   setUpdateState({ message: `Обновление ${version} установится после перезапуска` });
@@ -695,6 +714,8 @@ async function checkLauncherUpdate(autoApply = false) {
     }
     const entry = manifest.files[LAUNCHER_UPDATE_FILE];
     if (!entry || !entry.sha256) throw new Error(`в манифесте нет файла ${LAUNCHER_UPDATE_FILE}`);
+    const asarEntry = manifest.files[LAUNCHER_UPDATE_ASAR];
+    if (!asarEntry || !asarEntry.sha256) throw new Error(`в манифесте нет файла ${LAUNCHER_UPDATE_ASAR}`);
     pendingUpdateManifest = manifest;
     setUpdateState({ checking: false, available: true, version, message: `Доступно обновление лаунчера ${version} — нажми «Скачать и установить»` });
     log(`Доступно обновление лаунчера ${version}`);

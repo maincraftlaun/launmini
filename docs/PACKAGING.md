@@ -17,9 +17,9 @@ py tools/build_installer.py
 
 | Файл | SHA-256 | Размер |
 |---|---|---:|
-| `HBZ_Launcher_Setup_1.1.6.exe` | `d749ca1250cdc88b1b6579b253432690344e1c98fb37ebaa66ac506ab3b05d23` | 116 891 859 |
+| `HBZ_Launcher_Setup_1.1.6.exe` | `7a3a2bcf296c83fd6881f4c4a5e6fdd1599bd3cd4a0fe235555580f4db2761be` | 116 864 594 |
 | `launcher__HBZ_Launcher.exe` | `d96364e598d26f86e6304179e56f8d815d6d39968f1241d5a00fc8ec73e3a298` | 250 417 152 |
-| `launcher__app.asar` | `14b4baa8d36e1b4afbc3d2f35774ce1c650c0a88acec0f5a88d40bd45e1372ff` | 2 638 270 |
+| `launcher__app.asar` | `f141a5a1d2f468102b232ae4f9ddd02d63500672d68c796945db6ab753b475da` | 2 639 852 |
 
 Тихая установка/удаление:
 

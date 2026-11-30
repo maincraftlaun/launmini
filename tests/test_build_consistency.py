@@ -40,6 +40,16 @@ class BuildConsistencyTests(unittest.TestCase):
         self.assertTrue((ROOT / "build" / "installer.nsi").is_file())
         self.assertTrue((ROOT / "tools" / "build_installer.py").is_file())
 
+    def test_updater_replaces_asar_too(self) -> None:
+        main_js = (ROOT / "launcher" / "main.js").read_text(encoding="utf-8")
+        self.assertIn("const LAUNCHER_UPDATE_ASAR = 'launcher/app.asar';", main_js)
+        apply_start = main_js.index("async function applyLauncherUpdate")
+        apply_end = main_js.index("async function checkLauncherUpdate")
+        apply_body = main_js[apply_start:apply_end]
+        self.assertIn("asarEntry.sha256", apply_body)
+        self.assertIn("downloadedAsar", apply_body)
+        self.assertIn("asarBackup", apply_body)
+
 
 if __name__ == "__main__":
     unittest.main()

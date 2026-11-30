@@ -15,7 +15,8 @@
 - `tools/sign_release.py` — подготовка Authenticode-подписи (требует сертификат; в репозитории его нет).
 - `docs/LAUNCHER_SOURCE.md`, `docs/PACKAGING.md`, `docs/SIGNING.md`.
 - `build/installer.nsi` и `tools/build_installer.py` — полная сборка NSIS-установщика (NSIS 3.13) из переиспользованного Electron-рантайма.
-- Пересобранные релизные ассеты: `HBZ_Launcher_Setup_1.1.6.exe` (SHA-256 `d749ca12…`), `launcher__HBZ_Launcher.exe` (SHA-256 `d96364e5…`), `launcher__app.asar` (SHA-256 `14b4baa8…`). Манифест перегенерирован, `launcherVersion` = `1.1.6`.
+- Пересобранные релизные ассеты: `HBZ_Launcher_Setup_1.1.6.exe` (SHA-256 `7a3a2bcf…`), `launcher__HBZ_Launcher.exe` (SHA-256 `d96364e5…`), `launcher__app.asar` (SHA-256 `f141a5a1…`). Манифест перегенерирован, `launcherVersion` = `1.1.6`.
+- Исправлен встроенный автоапдейт: теперь он скачивает и заменяет **и** `HBZ_Launcher.exe`, **и** `resources/app.asar` (иначе код оставался старым при новом exe). Оба файла проверяются по SHA-256, перед заменой делаются `.bak`.
 
 ### Changed
 - Иконки навигации переведены на inline SVG, добавлены `aria-current`, `aria-live` и ограничение длины журнала.

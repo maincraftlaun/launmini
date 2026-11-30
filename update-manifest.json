@@ -5,8 +5,8 @@
   "releaseUrl": "https://github.com/maincraftlaun/launmini/releases/tag/hbz-1.1.5",
   "installer": {
     "name": "HBZ_Launcher_Setup_1.1.6.exe",
-    "sha256": "d749ca1250cdc88b1b6579b253432690344e1c98fb37ebaa66ac506ab3b05d23",
-    "size": 116891859,
+    "sha256": "7a3a2bcf296c83fd6881f4c4a5e6fdd1599bd3cd4a0fe235555580f4db2761be",
+    "size": 116864594,
     "url": "https://github.com/maincraftlaun/launmini/releases/download/hbz-1.1.5/HBZ_Launcher_Setup_1.1.6.exe"
   },
   "portable": {
