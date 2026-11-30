@@ -1,0 +1,35 @@
+{
+  "mcpServers": {
+    "github": {
+      "command": "docker",
+      "args": [
+        "run",
+        "-i",
+        "--rm",
+        "-e",
+        "GITHUB_PERSONAL_ACCESS_TOKEN",
+        "ghcr.io/github/github-mcp-server:latest"
+      ],
+      "env": {
+        "GITHUB_PERSONAL_ACCESS_TOKEN": "<установи переменную окружения>"
+      }
+    },
+    "release-files": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-filesystem@latest",
+        "C:\\Users\\lilshizik\\Desktop\\main_laun\\launmini"
+      ]
+    },
+    "playwright": {
+      "command": "npx",
+      "args": ["-y", "@playwright/mcp@latest"]
+    },
+    "hbz-assets": {
+      "command": "py",
+      "args": ["tools/hbz_mcp_server.py"],
+      "note": "Опционально: кастомный сервер на modelcontextprotocol/python-sdk. Требует pip install mcp."
+    }
+  }
+}

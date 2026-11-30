@@ -1,0 +1,42 @@
+name: validate-assets
+
+on:
+  push:
+  pull_request:
+  release:
+    types: [published]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    env:
+      REPO: ${{ github.repository }}
+      TAG: ${{ github.event.release.tag_name || 'hbz-1.1.5' }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.14'
+
+      - name: Validate manifest and SHA256SUMS
+        run: python tools/validate_manifest.py
+
+      - name: Regenerate into temp and compare
+        run: |
+          mkdir -p /tmp/hbz-check
+          python tools/sync_manifest.py \
+            --repo "$REPO" \
+            --tag "$TAG" \
+            --manifest /tmp/hbz-check/manifest.json \
+            --checksums /tmp/hbz-check/SHA256SUMS \
+            --update-manifest /tmp/hbz-check/update-manifest.json
+          diff -u release-assets/manifest.json /tmp/hbz-check/manifest.json
+          diff -u SHA256SUMS /tmp/hbz-check/SHA256SUMS
+          diff -u update-manifest.json /tmp/hbz-check/update-manifest.json
+
+      - name: Compare with published release
+        if: github.event_name == 'release'
+        run: python tools/validate_manifest.py --check-remote --repo "$REPO" --tag "$TAG"
