@@ -1,18 +1,18 @@
 {
-  "version": "1.1.5",
+  "version": "1.1.6",
   "tag": "hbz-1.1.5",
   "publishedAt": "2026-11-29T15:54:16Z",
   "releaseUrl": "https://github.com/maincraftlaun/launmini/releases/tag/hbz-1.1.5",
   "installer": {
-    "name": "HBZ_Launcher_Setup_1.1.5.exe",
-    "sha256": "d2f2d4816670181ceefe7b8efbff677fdc14ce6375d84effd9d76184926bd365",
-    "size": 123160986,
-    "url": "https://github.com/maincraftlaun/launmini/releases/download/hbz-1.1.5/HBZ_Launcher_Setup_1.1.5.exe"
+    "name": "HBZ_Launcher_Setup_1.1.6.exe",
+    "sha256": "d749ca1250cdc88b1b6579b253432690344e1c98fb37ebaa66ac506ab3b05d23",
+    "size": 116891859,
+    "url": "https://github.com/maincraftlaun/launmini/releases/download/hbz-1.1.5/HBZ_Launcher_Setup_1.1.6.exe"
   },
   "portable": {
     "name": "launcher__HBZ_Launcher.exe",
-    "sha256": "fe7a6d934a2291e9cf9d6dd5925c53101ea1f064c3ae23e26d869f97ca341071",
-    "size": 111306440,
+    "sha256": "d96364e598d26f86e6304179e56f8d815d6d39968f1241d5a00fc8ec73e3a298",
+    "size": 250417152,
     "url": "https://github.com/maincraftlaun/launmini/releases/download/hbz-1.1.5/launcher__HBZ_Launcher.exe"
   }
 }

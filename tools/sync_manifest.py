@@ -10,6 +10,7 @@ The manifest itself is excluded from SHA256SUMS to avoid a self-referential hash
 from __future__ import annotations
 
 import argparse
+import re
 from pathlib import Path
 
 try:
@@ -48,6 +49,13 @@ def find_asset(assets: list[dict], predicate, description: str) -> dict:
     raise SystemExit(f"Required asset not found in release: {description}")
 
 
+def version_tuple(name: str) -> tuple[int, ...]:
+    match = re.search(r"Setup_(\d+(?:\.\d+)*)\.exe$", name)
+    if not match:
+        return (0,)
+    return tuple(int(part) for part in match.group(1).split("."))
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--repo", default="maincraftlaun/launmini")
@@ -55,12 +63,27 @@ def main() -> None:
     parser.add_argument("--manifest", default="release-assets/manifest.json")
     parser.add_argument("--checksums", default="SHA256SUMS")
     parser.add_argument("--update-manifest", default="update-manifest.json")
+    parser.add_argument(
+        "--version",
+        default=None,
+        help="Override launcherVersion (default: newest HBZ_Launcher_Setup_X.Y.Z.exe in the release)",
+    )
     parser.add_argument("--dry-run", action="store_true")
     args = parser.parse_args()
 
     release = fetch_release(args.repo, args.tag)
     assets = [a for a in release["assets"] if a.get("state") == "uploaded"]
-    version = version_from_tag(args.tag)
+
+    installers = [
+        a for a in assets
+        if a["name"].startswith("HBZ_Launcher_Setup_") and a["name"].endswith(".exe")
+    ]
+    if not installers:
+        raise SystemExit("No HBZ_Launcher_Setup_*.exe asset in release")
+    installer_asset = max(installers, key=lambda a: version_tuple(a["name"]))
+    version = args.version or ".".join(str(v) for v in version_tuple(installer_asset["name"]))
+    if version == "0":
+        version = version_from_tag(args.tag)
 
     files: dict[str, dict] = {}
     checksum_lines: list[str] = []
@@ -84,13 +107,7 @@ def main() -> None:
         "tag": args.tag,
         "publishedAt": release.get("published_at"),
         "releaseUrl": release["html_url"],
-        "installer": descriptor(
-            find_asset(
-                assets,
-                lambda n: n.startswith("HBZ_Launcher_Setup_") and n.endswith(".exe"),
-                "installer EXE",
-            )
-        ),
+        "installer": descriptor(installer_asset),
         "portable": descriptor(
             find_asset(
                 assets,

@@ -6,6 +6,7 @@ No third-party dependencies: Python 3.10+ standard library only.
 from __future__ import annotations
 
 import json
+import time
 import urllib.request
 from pathlib import Path
 
@@ -39,7 +40,9 @@ def version_from_tag(tag: str) -> str:
 
 
 def fetch_release(repo: str, tag: str) -> dict:
-    url = f"{API_ROOT}/repos/{repo}/releases/tags/{tag}"
+    # Cache buster: GitHub's public API can serve a stale release asset list
+    # for a short while after an upload.
+    url = f"{API_ROOT}/repos/{repo}/releases/tags/{tag}?t={time.time_ns()}"
     request = urllib.request.Request(
         url,
         headers={

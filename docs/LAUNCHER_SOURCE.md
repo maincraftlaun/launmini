@@ -16,7 +16,7 @@
 | `launcher/build/icon.ico` | Иконка окна |
 | `launcher/tools/7z.exe`, `7z.dll` | Распаковка архивов (уже поставлялись в релизе) |
 
-Версия в `package.json` — `1.1.5`.
+Версия в `package.json` — `1.1.6` (поднята при пересборке).
 
 ## Что улучшено в исходниках
 
@@ -35,9 +35,24 @@ py tools/build_launcher.py
 
 Результат — `dist/app.asar`. Скрипт использует `npx @electron/asar` (тот же инструмент, которым asar был извлечён) и проверяет содержимое через `asar list`.
 
-## Как поставить обновлённый asar
+## Полная пересборка лаунчера (1.1.6)
 
-**Важно:** это меняет установленную программу. Сделай резервную копию.
+Установщик NSIS собран заново из переиспользованного Electron-рантайма версии 1.1.5 — отдельного сборочного скрипта `electron-builder` в релизе не было, поэтому используется `build/installer.nsi` + NSIS 3.13:
+
+```powershell
+py tools/build_installer.py
+```
+
+Это за один запуск:
+1. собирает `dist/app.asar` из `launcher/`;
+2. собирает портативную папку `dist/HBZ-Launcher-portable` (копия установленной программы с новым asar);
+3. компилирует `dist/HBZ_Launcher_Setup_1.1.6.exe`.
+
+Подробности и варианты доставки — [PACKAGING.md](PACKAGING.md).
+
+## Как поставить только обновлённый asar
+
+Если менять установщик не нужно, можно заменить один файл:
 
 ```powershell
 $install = 'C:\Program Files\HBZ Launcher'
@@ -45,11 +60,22 @@ Copy-Item "$install\resources\app.asar" "$install\resources\app.asar.bak" -Force
 Copy-Item 'dist\app.asar' "$install\resources\app.asar" -Force
 ```
 
+Или безопаснее — скачать ассет из релиза с проверкой SHA-256 и бэкапом:
+
+```powershell
+py tools/apply_asar_patch.py --dry-run
+py tools/apply_asar_patch.py
+```
+
 Перезапусти лаунчер и проверь вкладку «Журнал» → кнопки «Проверить файлы» и «Сохранить диагностику». Для отката скопируй `app.asar.bak` обратно.
 
-Полноценная пересборка `.exe` (установщика NSIS) требует сборочного скрипта самого Electron-проекта (`electron-builder`/`electron-packager`), которого в релизе нет. Замена `app.asar` — минимальный безопасный путь доставить эти правки пользователям.
+**Фактически пересобрано и установлено 30.11.2026** на этом ПК:
+- `HBZ_Launcher_Setup_1.1.6.exe` — SHA-256 `d749ca1250cdc88b1b6579b253432690344e1c98fb37ebaa66ac506ab3b05d23`, размер 116 891 859 байт;
+- `dist/app.asar` и установленный `C:\Program Files\HBZ Launcher\resources\app.asar` — SHA-256 `14b4baa8d36e1b4afbc3d2f35774ce1c650c0a88acec0f5a88d40bd45e1372ff`;
+- портативный `HBZ Launcher.exe` — SHA-256 `d96364e598d26f86e6304179e56f8d815d6d39968f1241d5a00fc8ec73e3a298`;
+- установка прошла тихо (`/S`), лаунчер запущен после неё, процесс отвечает, в логе значится версия `1.1.6`.
 
-**Фактически установлено 30.11.2026** на этом ПК: `C:\Program Files\HBZ Launcher\resources\app.asar` заменён собранной версией, SHA-256 `8f3203996d457879d6f01b7a6d1e9a58dfc304632de3c8ff4bb6b43875251732`. Оригинал сохранён рядом как `app.asar.bak` (SHA-256 `21b5cff6012fcecaa39860ecad1aeb0c039c7cb081909948483b9c92a8e0e4f8`). Launcher запущен после замены — старт прошёл без ошибок, процесс отвечает.
+Все три ассета загружены в релиз `hbz-1.1.5`; манифест перегенерирован (`launcherVersion: 1.1.6`).
 
 ## Лицензии
 

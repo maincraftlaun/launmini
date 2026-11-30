@@ -1,10 +1,14 @@
 {
   "baseUrl": "https://github.com/maincraftlaun/launmini/releases/download/hbz-1.1.5",
-  "launcherVersion": "1.1.5",
+  "launcherVersion": "1.1.6",
   "files": {
     "HBZ_Launcher_Setup_1.1.5.exe": {
       "sha256": "d2f2d4816670181ceefe7b8efbff677fdc14ce6375d84effd9d76184926bd365",
       "size": 123160986
+    },
+    "HBZ_Launcher_Setup_1.1.6.exe": {
+      "sha256": "d749ca1250cdc88b1b6579b253432690344e1c98fb37ebaa66ac506ab3b05d23",
+      "size": 116891859
     },
     "java/temurin17-jre.zip": {
       "sha256": "739d8f2fd286dc2736d55cc8c9260980baefd275ad48cda242335bb0f08e0795",
@@ -15,8 +19,12 @@
       "size": 58599439
     },
     "launcher/HBZ_Launcher.exe": {
-      "sha256": "fe7a6d934a2291e9cf9d6dd5925c53101ea1f064c3ae23e26d869f97ca341071",
-      "size": 111306440
+      "sha256": "d96364e598d26f86e6304179e56f8d815d6d39968f1241d5a00fc8ec73e3a298",
+      "size": 250417152
+    },
+    "launcher/app.asar": {
+      "sha256": "14b4baa8d36e1b4afbc3d2f35774ce1c650c0a88acec0f5a88d40bd45e1372ff",
+      "size": 2638270
     },
     "loader/forge-1.20.1-47.4.0-installer.jar": {
       "sha256": "f3f57465e2cbdc328193f77ba7f0c94cb64405f31ed556753d9275e8bdc06e2c",

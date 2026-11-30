@@ -2,16 +2,25 @@
 
 Все значимые изменения проекта фиксируются здесь. Формат: [Keep a Changelog](https://keepachangelog.com/ru/1.1.0/), версии по [SemVer](https://semver.org/lang/ru/).
 
-## [Unreleased] — 2026-11-30
+## [1.1.6] — 2026-11-30
+
+Полная пересборка лаунчера: новый NSIS-установщик, портативная версия и `app.asar` собраны из исходников `launcher/`. Игровые ассеты не менялись.
 
 ### Added
 - `launcher/` — исходный код Electron-лаунчера, извлечённый из `app.asar` установленной версии 1.1.5: `main.js`, `renderer.js`, `preload.js`, `index.html`, `styles.css`, ресурсы и 7-Zip.
 - Встроенные кнопки «Проверить файлы» и «Сохранить диагностику» во вкладке «Журнал».
 - `tools/build_launcher.py` — сборка и проверка `dist/app.asar` через `npx @electron/asar`.
-- `docs/LAUNCHER_SOURCE.md` — инструкции по сборке и безопасной замене `app.asar`.
+- `tools/package_launcher.py` — сборка портативной версии из уже установленного Electron-рантайма.
+- `tools/apply_asar_patch.py` — безопасная установка `app.asar` из релиза с проверкой SHA-256 и бэкапом.
+- `tools/sign_release.py` — подготовка Authenticode-подписи (требует сертификат; в репозитории его нет).
+- `docs/LAUNCHER_SOURCE.md`, `docs/PACKAGING.md`, `docs/SIGNING.md`.
+- `build/installer.nsi` и `tools/build_installer.py` — полная сборка NSIS-установщика (NSIS 3.13) из переиспользованного Electron-рантайма.
+- Пересобранные релизные ассеты: `HBZ_Launcher_Setup_1.1.6.exe` (SHA-256 `d749ca12…`), `launcher__HBZ_Launcher.exe` (SHA-256 `d96364e5…`), `launcher__app.asar` (SHA-256 `14b4baa8…`). Манифест перегенерирован, `launcherVersion` = `1.1.6`.
 
 ### Changed
 - Иконки навигации переведены на inline SVG, добавлены `aria-current`, `aria-live` и ограничение длины журнала.
+- Версия в `launcher/package.json` поднята с `1.1.5` до `1.1.6`.
+- `tools/sync_manifest.py` теперь берёт версию из newest `HBZ_Launcher_Setup_X.Y.Z.exe`, переспрашивает GitHub API с cache-buster'ом и поддерживает `--version` override.
 - Расширены `NOTICE.md` (Electron, 7-Zip), `README.md` и CI (проверка синтаксиса JS лаунчера).
 
 ## [1.1.5] — 2026-11-29
