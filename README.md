@@ -77,7 +77,7 @@ py tools/validate_manifest.py --check-remote
 py tools/collect_diagnostics.py
 ```
 
-Порядок выпуска релиза описан в [docs/RELEASE_PROCESS.md](docs/RELEASE_PROCESS.md). Рекомендации по UI лаунчера (для будущих исходников) — [docs/UI_GUIDELINES.md](docs/UI_GUIDELINES.md). Автоматизация через MCP/агентов — [docs/AUTOMATION.md](docs/AUTOMATION.md). Правила участия — [CONTRIBUTING.md](CONTRIBUTING.md).
+Порядок выпуска релиза описан в [docs/RELEASE_PROCESS.md](docs/RELEASE_PROCESS.md). Рекомендации по UI — [docs/UI_GUIDELINES.md](docs/UI_GUIDELINES.md); интерактивный прототип — [docs/UI_PROTOTYPE.md](docs/UI_PROTOTYPE.md) и `web/`. Автоматизация через MCP/агентов — [docs/AUTOMATION.md](docs/AUTOMATION.md). Правила участия — [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Лицензия
 

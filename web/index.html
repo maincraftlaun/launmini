@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>HBZ Launcher — прототип интерфейса</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти к содержимому</a>
+
+  <div class="app">
+    <aside class="sidebar" aria-label="Основная навигация">
+      <div class="brand">
+        <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 2 3 7v10l9 5 9-5V7l-9-5Z" />
+          <path d="m3 7 9 5 9-5M12 12v10" />
+        </svg>
+        <span>HBZ</span>
+      </div>
+
+      <nav class="nav" aria-label="Разделы">
+        <button class="nav-item is-active" type="button" data-tab="home" aria-current="page">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1V10Z"/></svg>
+          <span>Главная</span>
+        </button>
+        <button class="nav-item" type="button" data-tab="modpacks">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 8 12 3 3 8v8l9 5 9-5V8Z"/><path d="m3 8 9 5 9-5M12 13v8"/></svg>
+          <span>Модпаки</span>
+        </button>
+        <button class="nav-item" type="button" data-tab="downloads">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 20h16"/></svg>
+          <span>Загрузки</span>
+        </button>
+        <button class="nav-item" type="button" data-tab="diagnostics">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>
+          <span>Диагностика</span>
+        </button>
+      </nav>
+
+      <p class="sidebar-foot">Прототип · v1.1.5</p>
+    </aside>
+
+    <main id="main" class="main">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">MINECRAFT LAUNCHER</p>
+          <h1>HBZ Launcher</h1>
+        </div>
+        <button class="btn btn-ghost" id="verifyBtn" type="button">Проверить файлы</button>
+      </header>
+
+      <section class="tab-panel is-active" id="tab-home" aria-labelledby="home-title">
+        <div class="hero">
+          <div>
+            <p class="eyebrow accent">ГОТОВ К ЗАПУСКУ</p>
+            <h2 id="home-title">Собери свой мир без ожидания</h2>
+            <p class="hero-text">Кэш одним архивом, модпаки с проверкой SHA-256 и понятный выбор Java.</p>
+            <button class="btn btn-primary" type="button" data-go="modpacks">Выбрать модпак</button>
+          </div>
+          <div class="hero-card" aria-hidden="true">
+            <div class="hero-card-line"></div>
+            <div class="hero-card-line short"></div>
+            <div class="hero-card-block"></div>
+          </div>
+        </div>
+
+        <div class="stats" aria-label="Состав релиза">
+          <article class="stat"><strong>1.37 ГБ</strong><span>кэш Minecraft</span></article>
+          <article class="stat"><strong>3</strong><span>модпака</span></article>
+          <article class="stat"><strong>17 / 25</strong><span>версии Java</span></article>
+        </div>
+      </section>
+
+      <section class="tab-panel" id="tab-modpacks" hidden>
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">КАТАЛОГ</p>
+            <h2>Модпаки</h2>
+          </div>
+          <label class="field">
+            <span>Java</span>
+            <select id="javaSelect" aria-describedby="javaHint">
+              <option value="17">Temurin 17 — Forge 1.20.1</option>
+              <option value="25">Temurin 25 — NeoForge 26.x</option>
+            </select>
+          </label>
+        </div>
+        <p class="hint" id="javaHint">Для Forge 1.20.1 используйте Java 17, для NeoForge 26.x — Java 25.</p>
+        <div class="cards" id="modpackGrid"></div>
+      </section>
+
+      <section class="tab-panel" id="tab-downloads" hidden>
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">ЗАГРУЗКА</p>
+            <h2>Диспетчер файлов</h2>
+          </div>
+          <span class="badge" id="downloadName">Не выбран</span>
+        </div>
+
+        <article class="panel">
+          <div class="row">
+            <div>
+              <p class="panel-title">minecraft-bundle.zip</p>
+              <p class="hint">При обрыве загрузки продолжайте с того же места (HTTP Range).</p>
+            </div>
+            <button class="btn btn-secondary" id="pauseBtn" type="button" disabled>Пауза</button>
+          </div>
+          <div class="progress" role="progressbar" aria-label="Прогресс загрузки" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressBar">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+          <p class="hint" id="progressText">Ожидание выбора файла</p>
+          <p class="error" id="downloadError" hidden></p>
+        </article>
+      </section>
+
+      <section class="tab-panel" id="tab-diagnostics" hidden>
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">ПОДДЕРЖКА</p>
+            <h2>Диагностика</h2>
+          </div>
+          <button class="btn btn-primary" id="copyDiagBtn" type="button">Скопировать отчёт</button>
+        </div>
+        <article class="panel">
+          <p class="panel-title">Что попадёт в отчёт</p>
+          <ul class="check-list">
+            <li>Версия ОС, архитектура, версия лаунчера</li>
+            <li>SHA-256 манифеста и список ожидаемых файлов</li>
+            <li>Последние 200 строк логов (секреты заменяются)</li>
+          </ul>
+          <pre class="code" id="diagOutput">Нажмите «Скопировать отчёт», чтобы сформировать diagnostic bundle.</pre>
+        </article>
+      </section>
+
+      <p class="prototype-note">Прототип интерфейса. Не является установленным лаунчером и не запускает Minecraft.</p>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+  <script src="app.js"></script>
+</body>
+</html>
