@@ -35,7 +35,7 @@ py tools/validate_manifest.py --check-remote --repo maincraftlaun/launmini --tag
 
 1. Обновить [CHANGELOG.md](../CHANGELOG.md) — что добавилось/изменилось/исправлено.
 2. Обновить таблицы версий и размеров в [README.md](../README.md).
-3. Если добавился новый модпак или JRE —補充ить [NOTICE.md](../NOTICE.md).
+3. Если добавился новый модпак или JRE — дополнить [NOTICE.md](../NOTICE.md).
 4. Проставить тег релиза и publish.
 
 ## 5. После публикации
