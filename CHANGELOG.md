@@ -2,6 +2,18 @@
 
 Все значимые изменения проекта фиксируются здесь. Формат: [Keep a Changelog](https://keepachangelog.com/ru/1.1.0/), версии по [SemVer](https://semver.org/lang/ru/).
 
+## [Unreleased] — 2026-11-30
+
+### Added
+- `launcher/` — исходный код Electron-лаунчера, извлечённый из `app.asar` установленной версии 1.1.5: `main.js`, `renderer.js`, `preload.js`, `index.html`, `styles.css`, ресурсы и 7-Zip.
+- Встроенные кнопки «Проверить файлы» и «Сохранить диагностику» во вкладке «Журнал».
+- `tools/build_launcher.py` — сборка и проверка `dist/app.asar` через `npx @electron/asar`.
+- `docs/LAUNCHER_SOURCE.md` — инструкции по сборке и безопасной замене `app.asar`.
+
+### Changed
+- Иконки навигации переведены на inline SVG, добавлены `aria-current`, `aria-live` и ограничение длины журнала.
+- Расширены `NOTICE.md` (Electron, 7-Zip), `README.md` и CI (проверка синтаксиса JS лаунчера).
+
 ## [1.1.5] — 2026-11-29
 
 ### Added

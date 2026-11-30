@@ -2,7 +2,7 @@
 
 Лаунчер и сборка для Minecraft: установщик, портативная версия, кэш Minecraft одним архивом и набор модпаков.
 
-> **Важно:** в этом репозитории находятся только документация, инструменты выпуска и метаданные. Исходный код самого `.exe` не опубликован.
+> Исходный код лаунчера извлечён из установленного приложения и лежит в [`launcher/`](launcher/) (Electron + JS). Инструкции по сборке — в [docs/LAUNCHER_SOURCE.md](docs/LAUNCHER_SOURCE.md).
 
 ## Скачать
 
@@ -64,6 +64,8 @@ py tools/collect_diagnostics.py --log-dir "$env:APPDATA\HBZ Launcher\logs"
 
 Скрипт создаст `diagnostic-<дата>.json` и `.zip` с версиями, хэшем манифеста и хвостами логов. Секреты и переменные окружения не собираются. Что именно включать в отчёт — [docs/DIAGNOSTICS.md](docs/DIAGNOSTICS.md).
 
+В самом лаунчере есть кнопки «Проверить файлы» и «Сохранить диагностику» на вкладке «Журнал» — они работают через те же проверки, но без запуска Python.
+
 ## Для разработчиков
 
 ```powershell
@@ -77,7 +79,7 @@ py tools/validate_manifest.py --check-remote
 py tools/collect_diagnostics.py
 ```
 
-Порядок выпуска релиза описан в [docs/RELEASE_PROCESS.md](docs/RELEASE_PROCESS.md). Рекомендации по UI — [docs/UI_GUIDELINES.md](docs/UI_GUIDELINES.md); интерактивный прототип — [docs/UI_PROTOTYPE.md](docs/UI_PROTOTYPE.md) и `web/`. Автоматизация через MCP/агентов — [docs/AUTOMATION.md](docs/AUTOMATION.md). Правила участия — [CONTRIBUTING.md](CONTRIBUTING.md).
+Порядок выпуска релиза описан в [docs/RELEASE_PROCESS.md](docs/RELEASE_PROCESS.md). Исходники лаунчера и сборка `app.asar` — [docs/LAUNCHER_SOURCE.md](docs/LAUNCHER_SOURCE.md). Рекомендации по UI — [docs/UI_GUIDELINES.md](docs/UI_GUIDELINES.md); интерактивный прототип — [docs/UI_PROTOTYPE.md](docs/UI_PROTOTYPE.md) и `web/`. Автоматизация через MCP/агентов — [docs/AUTOMATION.md](docs/AUTOMATION.md). Правила участия — [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Лицензия
 

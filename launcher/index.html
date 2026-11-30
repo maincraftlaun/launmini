@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HBZ Launcher — HotBloxZombies 3.0</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <aside class="rail">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">HB</div>
+        <div class="brand-text">
+          <strong id="brandShort">HBZ</strong>
+          <span id="brandSub">лаунчер / 3.0</span>
+        </div>
+      </div>
+
+      <label class="build-picker">
+        <span>Сборка</span>
+        <select id="buildSelect" aria-label="Выбрать сборку"></select>
+      </label>
+
+      <div class="zone-tag">
+        <span class="zone-line"></span>
+        <span id="zoneTagText">зона 17 · карантин</span>
+      </div>
+
+      <nav class="nav" aria-label="Разделы">
+        <button class="nav-item active" data-tab="play" aria-current="page">
+          <span class="nav-glyph" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span> Играть
+        </button>
+        <button class="nav-item" data-tab="coop">
+          <span class="nav-glyph" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 8h13l-3-3M20 16H7l3 3"/></svg></span> Вдвоём
+        </button>
+        <button class="nav-item" data-tab="journal">
+          <span class="nav-glyph" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></span> Журнал
+        </button>
+      </nav>
+
+      <div class="rail-status">
+        <div class="rail-status-title">Состояние</div>
+        <div class="status-row"><i id="dotJava" class="dot"></i><span id="labelJava">Java 17</span><b id="txtJava">—</b></div>
+        <div class="status-row"><i id="dotGame" class="dot"></i><span id="labelGame">Minecraft 1.20.1</span><b id="txtGame">—</b></div>
+        <div class="status-row"><i id="dotForge" class="dot"></i><span id="labelLoader">Forge</span><b id="txtForge">—</b></div>
+        <div class="status-row"><i id="dotMods" class="dot"></i><span id="labelMods">Модпак</span><b id="txtMods">—</b></div>
+      </div>
+
+      <div class="rail-foot">
+        <span id="railFootBuild">hotbloxzombies</span>
+        <span id="launcherVersion">1.0.0</span>
+      </div>
+    </aside>
+
+    <main class="stage">
+      <header class="topbar">
+        <div class="crumbs" id="crumbs">hotbloxzombies <span>/</span> 1.20.1 <span>/</span> forge</div>
+        <div class="win-controls">
+          <button id="minBtn" aria-label="Свернуть">—</button>
+          <button id="maxBtn" aria-label="Развернуть на весь экран">□</button>
+          <button id="closeBtn" aria-label="Закрыть">×</button>
+        </div>
+      </header>
+
+      <div class="update-banner" id="updateBanner" hidden>
+        <span class="update-mark">!</span>
+        <div class="update-copy">
+          <b id="updateTitle">Доступно обновление</b>
+          <span id="updateText">Новая версия лаунчера готова к установке</span>
+        </div>
+        <button id="updateBtn" class="primary" type="button">Скачать и установить</button>
+      </div>
+
+      <div class="content" tabindex="0">
+        <section class="view active" id="view-play">
+          <div class="hero">
+            <div class="hero-copy">
+              <div class="stencil" id="heroKicker">дело 01 · выживание</div>
+              <h1 id="heroTitle">Патроны кончаются.<br />Ночь — нет.</h1>
+              <p class="lede" id="heroLede">Сборка, Фордж и Майнкрафт установятся сами. Нажми «Играть» — и ты в зоне.</p>
+              <div class="chips">
+                <span id="chipMc">Minecraft 1.20.1</span>
+                <span id="chipLoader">Forge 47.4.28</span>
+                <span id="chipBuild">сборка 3.0</span>
+              </div>
+            </div>
+
+            <div class="action-slab">
+              <div class="slab-tape" aria-hidden="true"></div>
+              <button id="playBtn" class="primary">Играть</button>
+              <button id="repairBtn" class="repair-btn">Восстановить файлы</button>
+              <p id="playHint" class="slab-hint">Первый запуск займёт несколько минут. «Восстановить» перекачает файлы игры и загрузчика</p>
+              <div class="meter" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                <div id="meterFill" class="meter-fill"></div>
+              </div>
+              <div class="meter-label"><span id="stageLabel">Готов к запуску</span><b id="stagePercent">0%</b></div>
+            </div>
+          </div>
+
+          <div class="rule"><span>подготовка</span></div>
+
+          <div class="setup-grid">
+            <label class="field">
+              <span class="field-label">Имя в игре</span>
+              <input id="nickInput" maxlength="16" spellcheck="false" autocomplete="off" value="Survivor" />
+              <small>латиница, до 16 символов</small>
+            </label>
+            <label class="field field-ram">
+              <span class="field-label">Память <b id="ramValue">4 ГБ</b></span>
+              <input id="ramInput" type="range" min="2" max="16" step="1" value="4" aria-label="Память для игры в гигабайтах" />
+              <span class="ram-scale"><i>2</i><i>6</i><i>10</i><i>16 ГБ</i></span>
+              <small>4–6 ГБ обычно хватает</small>
+            </label>
+            <div class="field field-folders">
+              <span class="field-label">Файлы сборки</span>
+              <div class="folder-buttons">
+                <button class="ghost" data-folder="game">Игра</button>
+                <button class="ghost" data-folder="data">Данные</button>
+              </div>
+              <small>всё лежит рядом с лаунчером</small>
+            </div>
+          </div>
+
+          <div class="steps" id="steps">
+            <div class="step" data-step="java"><span>1</span><div><b id="stepJava">Java 17</b><small>среда запуска</small></div></div>
+            <div class="step" data-step="minecraft"><span>2</span><div><b>Minecraft</b><small id="stepMc">клиент 1.20.1</small></div></div>
+            <div class="step" data-step="forge"><span>3</span><div><b id="stepLoader">Forge</b><small>загрузчик модов</small></div></div>
+            <div class="step" data-step="modpack"><span>4</span><div><b id="stepMods">Модпак</b><small id="stepModsNote">518 МБ с копилки</small></div></div>
+          </div>
+        </section>
+
+        <section class="view" id="view-coop">
+          <div class="coop-head">
+            <div class="stencil" id="coopKicker">дело 02 · связь</div>
+            <h2 id="coopTitle">Один мир.<br />Два выживших.</h2>
+            <p class="lede">Запусти сервер у себя, другу достаточно подключиться по IP. Пароль и лицензия не нужны.</p>
+          </div>
+
+          <div class="coop-grid">
+            <div class="panel">
+              <div class="panel-head"><span>Хост · твой компьютер</span><b id="serverBadge">выключен</b></div>
+              <p class="panel-copy">Сервер использует те же моды и настройки. Включи VPN-сеть (Hamachi / ZeroTier) или открой порт 25565 на роутере.</p>
+              <div class="host-actions">
+                <button id="serverBtn" class="primary small">Запустить сервер</button>
+                <button id="toolsJumpBtn" class="ghost small">Конфиг и консоль ↓</button>
+              </div>
+              <div class="address-box">
+                <span>Адрес для друга</span>
+                <strong id="hostAddress">—</strong>
+              </div>
+              <p class="fineprint" id="serverHint">После появления «Done» можно подключаться. Ползунок справа — вниз к конфигу и консоли.</p>
+            </div>
+
+            <div class="panel">
+              <div class="panel-head"><span>Клиент · подключение</span><b>для друга</b></div>
+              <p class="panel-copy">Впиши IP хоста. Лаунчер добавит сервер в список — останется выбрать его в multiplayer.</p>
+              <label class="field compact">
+                <span class="field-label">IP хоста</span>
+                <input id="ipInput" spellcheck="false" autocomplete="off" placeholder="25.0.0.1" />
+              </label>
+              <div class="field compact">
+                <span class="field-label">Порт</span>
+                <input id="portInput" type="number" min="1" max="65535" value="25565" />
+              </div>
+              <button id="joinBtn" class="primary small">Сохранить и играть</button>
+              <p class="fineprint">Для локальной сети подойдёт IP из строки «Адрес для друга».</p>
+            </div>
+          </div>
+
+          <div class="server-tools">
+            <div class="panel">
+              <div class="panel-head"><span>Конфигуратор сервера</span><b>ресурсы и мир</b></div>
+              <p class="panel-copy">Для одного-двух игроков хватает 4–6 ГБ и 4 потоков CPU. После изменений перезапусти сервер.</p>
+              <div class="tune-grid">
+                <label class="field field-ram">
+                  <span class="field-label">Память серверу <b id="srvRamValue">4 ГБ</b></span>
+                  <input id="srvRamInput" type="range" min="2" max="16" step="1" value="4" aria-label="Память сервера в гигабайтах" />
+                  <span class="ram-scale"><i>2</i><i>6</i><i>10</i><i>16 ГБ</i></span>
+                </label>
+                <label class="field compact">
+                  <span class="field-label">Потоки CPU</span>
+                  <select id="srvCpuInput">
+                    <option value="0" selected>Авто</option>
+                    <option value="2">2 потока</option>
+                    <option value="4">4 потока</option>
+                    <option value="6">6 потоков</option>
+                    <option value="8">8 потоков</option>
+                    <option value="12">12 потоков</option>
+                  </select>
+                </label>
+                <label class="field compact">
+                  <span class="field-label">Приоритет</span>
+                  <select id="srvPriorityInput">
+                    <option value="normal" selected>Обычный</option>
+                    <option value="above">Выше среднего</option>
+                    <option value="high">Высокий</option>
+                  </select>
+                </label>
+                <label class="field compact">
+                  <span class="field-label">Игроков</span>
+                  <input id="srvPlayersInput" type="number" min="1" max="20" value="3" />
+                </label>
+                <label class="field compact">
+                  <span class="field-label">Сложность</span>
+                  <select id="srvDifficultyInput">
+                    <option value="peaceful">Мирная</option>
+                    <option value="easy">Лёгкая</option>
+                    <option value="normal">Обычная</option>
+                    <option value="hard" selected>Сложная</option>
+                  </select>
+                </label>
+                <label class="field compact">
+                  <span class="field-label">Режим</span>
+                  <select id="srvGamemodeInput">
+                    <option value="survival" selected>Выживание</option>
+                    <option value="creative">Творческий</option>
+                    <option value="adventure">Приключение</option>
+                    <option value="spectator">Наблюдатель</option>
+                  </select>
+                </label>
+                <label class="field compact">
+                  <span class="field-label">Дальность вида</span>
+                  <input id="srvViewInput" type="number" min="4" max="32" value="8" />
+                </label>
+                <label class="field compact wide">
+                  <span class="field-label">Название сервера</span>
+                  <input id="srvMotdInput" spellcheck="false" autocomplete="off" value="HBZ 3.0 - зомби-апокалипсис" />
+                </label>
+                <label class="check-line">
+                  <input id="srvOnlineInput" type="checkbox" />
+                  <span>Проверять лицензию (online-mode)</span>
+                </label>
+              </div>
+              <div class="config-actions">
+                <button id="applyTuneBtn" class="primary small">Применить к серверу</button>
+                <button id="openPropsBtn" class="ghost">Открыть файл</button>
+              </div>
+              <p class="fineprint" id="configHint">Память и CPU применятся при следующем запуске сервера.</p>
+              <details class="props-advanced">
+                <summary>Правка server.properties вручную</summary>
+                <textarea id="serverPropsInput" class="props-input" spellcheck="false"></textarea>
+                <div class="config-actions">
+                  <button id="savePropsBtn" class="ghost small">Сохранить файл</button>
+                </div>
+              </details>
+            </div>
+
+            <div class="panel console-panel" id="consolePanel">
+              <div class="panel-head">
+                <span>Консоль сервера</span>
+                <div class="head-actions">
+                  <b id="consoleBadge">не запущен</b>
+                  <button id="consoleExpandBtn" class="ghost small" type="button">Развернуть</button>
+                </div>
+              </div>
+              <p class="panel-copy">Живой вывод сервера и команды: <code>list</code>, <code>save-all</code>, <code>say...</code>.</p>
+              <pre id="consoleBox" class="console-box">Консоль пуста.</pre>
+              <form id="consoleForm" class="console-form">
+                <input id="consoleInput" spellcheck="false" autocomplete="off" placeholder="команда серверу…" />
+                <button class="primary small">Отправить</button>
+              </form>
+            </div>
+          </div>
+
+          <div class="lan-note">
+            <span>без сервера</span>
+            Можно также создать мир в одиночной игре и выбрать «Открыть по локальной сети» — друг увидит мир в списке.
+          </div>
+        </section>
+
+        <section class="view" id="view-journal">
+          <div class="journal-head">
+            <div>
+              <div class="stencil">дело 03 · журнал</div>
+              <h2>Всё, что происходит</h2>
+            </div>
+            <div class="journal-actions">
+              <button id="refreshLogs" class="ghost">Обновить</button>
+              <button id="verifyBtn" class="ghost">Проверить файлы</button>
+              <button id="diagBtn" class="ghost">Сохранить диагностику</button>
+            </div>
+          </div>
+          <pre id="logBox" class="log-box">Журнал пуст.</pre>
+          <div class="verify-panel" id="verifyPanel" hidden aria-live="polite">
+            <div class="panel-head"><span>Результат проверки</span><b id="verifySummary">—</b></div>
+            <pre id="verifyBox" class="log-box">Ожидание проверки.</pre>
+          </div>
+        </section>
+      </div>
+
+      <footer class="statusbar">
+        <div class="status-left" aria-live="polite"><i class="live-dot"></i><span id="globalStatus">Ожидание команд</span></div>
+        <div class="status-right"><span id="pathLabel">—</span></div>
+      </footer>
+    </main>
+  </div>
+
+  <script src="renderer.js"></script>
+</body>
+</html>

@@ -14,5 +14,7 @@
 | Модпак FTB Evolution 2 RU | `modpacks__FTB-Evolution-2-RU.zip` | CurseForge / FTB | Лицензии входят в состав архива |
 | Модпак HotBloxZombies | `modpacks__HotBloxZombies_v3.0.rar` | CurseForge / автора модпака | Лицензии входят в состав архива |
 | Упаковщик установщика | встроен в EXE | [Nullsoft Install System 3.04](https://nsis.sourceforge.io/) | zlib/libpng-подобная лицензия NSIS |
+| Каркас лаунчера | `HBZ Launcher.exe` | [Electron](https://www.electronjs.org/) | MIT; тексты лицензий включены в установку (`LICENSE.electron.txt`, `LICENSES.chromium.html`) |
+| Распаковка архивов | `tools/7z.exe`, `tools/7z.dll` | [7-Zip](https://www.7-zip.org/) | LGPL / GPL; компонент уже входил в релиз |
 
 Если ты разработчик/modpack-автор и хочешь уточнить или изменить условия распространения своего архива — открой issue в этом репозитории.

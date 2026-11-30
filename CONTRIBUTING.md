@@ -5,7 +5,7 @@
 ## Перед началом
 
 - Прочитай [README.md](README.md), [SECURITY.md](SECURITY.md) и [docs/RELEASE_PROCESS.md](docs/RELEASE_PROCESS.md).
-- Помни: исходников самого `.exe` в репозитории нет. Изменения UI/сборки пока невозможны без исходников.
+- Исходники JS-кода лаунчера лежат в `launcher/` (извлечены из `app.asar`). Правила сборки — [docs/LAUNCHER_SOURCE.md](docs/LAUNCHER_SOURCE.md). Сборочного скрипта NSIS для `.exe` в репозитории нет.
 
 ## Сообщить об ошибке
 
