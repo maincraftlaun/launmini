@@ -12,14 +12,24 @@ from __future__ import annotations
 import argparse
 from pathlib import Path
 
-from hbz_common import (
-    asset_sha256,
-    asset_to_logical,
-    fetch_release,
-    release_base_url,
-    version_from_tag,
-    write_json,
-)
+try:
+    from .hbz_common import (
+        asset_sha256,
+        asset_to_logical,
+        fetch_release,
+        release_base_url,
+        version_from_tag,
+        write_json,
+    )
+except ImportError:  # running as a standalone script
+    from hbz_common import (  # type: ignore[no-redef]
+        asset_sha256,
+        asset_to_logical,
+        fetch_release,
+        release_base_url,
+        version_from_tag,
+        write_json,
+    )
 
 
 def descriptor(asset: dict) -> dict:

@@ -1,0 +1,43 @@
+name: Feature request
+description: Предложить улучшение лаунчера, релиза или документации
+title: "[Feature]: "
+labels: [enhancement]
+body:
+  - type: dropdown
+    id: area
+    attributes:
+      label: Область
+      options:
+        - UI лаунчера
+        - Загрузка/обновление файлов
+        - Инструменты выпуска
+        - Документация
+        - Другое
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: Какая проблема решается
+      description: Опиши сценарий пользователя, которому сейчас не хватает возможностей.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Предложение
+      description: Что именно сделать и как проверить результат.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Альтернативы
+      description: Какие ещё варианты рассматривал(а)?
+  - type: checkboxes
+    id: scope
+    attributes:
+      label: Ограничения
+      options:
+        - label: Я понимаю, что изменения UI/.exe требуют исходников лаунчера
+          required: false

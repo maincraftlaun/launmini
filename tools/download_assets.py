@@ -22,7 +22,10 @@ import urllib.error
 import urllib.request
 from pathlib import Path
 
-from hbz_common import load_json, logical_to_asset
+try:
+    from .hbz_common import load_json, logical_to_asset
+except ImportError:  # running as a standalone script
+    from hbz_common import load_json, logical_to_asset  # type: ignore[no-redef]
 
 
 def sha256_of(path: Path) -> str:

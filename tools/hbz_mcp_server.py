@@ -18,7 +18,10 @@ from pathlib import Path
 
 from mcp.server.fastmcp import FastMCP
 
-from hbz_common import load_json
+try:
+    from .hbz_common import load_json
+except ImportError:  # running as a standalone script
+    from hbz_common import load_json  # type: ignore[no-redef]
 
 mcp = FastMCP("hbz-assets")
 ROOT = Path(__file__).resolve().parent.parent

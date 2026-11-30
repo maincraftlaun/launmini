@@ -41,7 +41,13 @@ py tools/download_assets.py --dest .cache
 Get-FileHash .\HBZ_Launcher_Setup_1.1.5.exe -Algorithm SHA256
 ```
 
-`tools/download_assets.py` умеет продолжать прерванную загрузку через HTTP Range и проверяет SHA-256 до того, как считать файл готовым. Подробнее — [SECURITY.md](SECURITY.md).
+`tools/download_assets.py` умеет продолжать прерванную загрузку через HTTP Range и проверяет SHA-256 до того, как считать файл готовым. Проверить уже скачанные файлы на диске можно так:
+
+```powershell
+py tools/verify_assets.py --dest .cache
+```
+
+Подробнее — [SECURITY.md](SECURITY.md) и [FAQ](docs/FAQ.md).
 
 ## Обновление и откат
 
@@ -71,7 +77,7 @@ py tools/validate_manifest.py --check-remote
 py tools/collect_diagnostics.py
 ```
 
-Порядок выпуска релиза описан в [docs/RELEASE_PROCESS.md](docs/RELEASE_PROCESS.md). Рекомендации по UI лаунчера (для будущих исходников) — [docs/UI_GUIDELINES.md](docs/UI_GUIDELINES.md). Автоматизация через MCP/агентов — [docs/AUTOMATION.md](docs/AUTOMATION.md).
+Порядок выпуска релиза описан в [docs/RELEASE_PROCESS.md](docs/RELEASE_PROCESS.md). Рекомендации по UI лаунчера (для будущих исходников) — [docs/UI_GUIDELINES.md](docs/UI_GUIDELINES.md). Автоматизация через MCP/агентов — [docs/AUTOMATION.md](docs/AUTOMATION.md). Правила участия — [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Лицензия
 

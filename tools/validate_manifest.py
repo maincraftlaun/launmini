@@ -13,13 +13,22 @@ import re
 import sys
 from pathlib import Path
 
-from hbz_common import (
-    asset_sha256,
-    asset_to_logical,
-    fetch_release,
-    load_json,
-    logical_to_asset,
-)
+try:
+    from .hbz_common import (
+        asset_sha256,
+        asset_to_logical,
+        fetch_release,
+        load_json,
+        logical_to_asset,
+    )
+except ImportError:  # running as a standalone script
+    from hbz_common import (  # type: ignore[no-redef]
+        asset_sha256,
+        asset_to_logical,
+        fetch_release,
+        load_json,
+        logical_to_asset,
+    )
 
 HEX64 = re.compile(r"^[0-9a-f]{64}$")
 

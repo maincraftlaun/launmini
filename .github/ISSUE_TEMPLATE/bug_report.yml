@@ -1,0 +1,50 @@
+name: Bug report
+description: Сообщить о проблеме с лаунчером или файлами релиза
+title: "[Bug]: "
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Сначала проверь [FAQ](https://github.com/maincraftlaun/launmini/blob/main/docs/FAQ.md). Не прикрепляй токены и пароли.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Где проблема
+      options:
+        - Установка/обновление лаунчера
+        - Загрузка кэша или модпаков
+        - Запуск Minecraft
+        - Документация/скрипты репозитория
+        - Другое
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Версия лаунчера
+      placeholder: "1.1.5"
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: Что произошло
+      description: Опиши шаги, ожидаемый и фактический результат.
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Диагностика
+      description: Прикрепи diagnostic-*.zip из `py tools/collect_diagnostics.py`.
+      render: shell
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Проверки
+      options:
+        - label: Я проверил(а) SHA-256 скачанного файла
+          required: false
+        - label: Я проверил(а) FAQ
+          required: true

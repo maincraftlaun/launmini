@@ -20,7 +20,10 @@ import zipfile
 from datetime import datetime, timezone
 from pathlib import Path
 
-from hbz_common import load_json
+try:
+    from .hbz_common import load_json
+except ImportError:  # running as a standalone script
+    from hbz_common import load_json  # type: ignore[no-redef]
 
 REDACT = re.compile(r"(?i)(token|password|passwd|secret|api[_-]?key)\s*[:=]\s*\S+")
 
